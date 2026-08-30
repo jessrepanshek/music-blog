@@ -7,13 +7,12 @@ tags: [electronic, synthwave, darkwave]
 
 image: /assets/img/albums/Dead_Astronauts-Constellations.jpeg
 
-
 artist: "Dead Astronauts"
 album: "Constellations"
 released: 2014
 
 rating: 5
-rank: 2
+rank: 3
 
 description: Spooky synths and hypnotizing vocals.
 toc: false
