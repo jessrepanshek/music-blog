@@ -1,0 +1,31 @@
+---
+layout: page
+---
+{% assign top_albums = site.posts | where_exp: "post", "post.rank" | sort: "rank" %}
+
+<div class="top10">
+  {% for post in top_albums limit: 10 %}
+    <article class="top10-album">
+
+      <a href="{{ post.url | relative_url }}">
+        <img
+          src="{{ post.image | relative_url }}"
+          alt="{{ post.artist }} - {{ post.album }}"
+        >
+      </a>
+
+      <div class="top10-album-info">
+        <div class="top10-rank">#{{ post.rank }}</div>
+
+        <h2>
+          <a href="{{ post.url | relative_url }}">
+            {{ post.album }}
+          </a>
+        </h2>
+
+        <p>{{ post.artist }}</p>
+      </div>
+
+    </article>
+  {% endfor %}
+</div>

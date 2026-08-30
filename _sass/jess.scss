@@ -426,6 +426,36 @@ popup img-link preview-img {
   display: none!important;
 }
 
+/** Top 10 **/
+.top10 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.top10-album img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.top10-album-info {
+  padding-top: 0.75rem;
+}
+
+.top10-rank {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.top10-album h2 {
+  margin: 0.25rem 0;
+}
+
+.top10-album p {
+  margin: 0;
+}
+
 @media (max-width: 768px) {
   .album-header {
     flex-direction: column;
@@ -435,5 +465,8 @@ popup img-link preview-img {
   .album-cover {
     width: 220px;
     height: 220px;
+  }
+  .top10 {
+    grid-template-columns: 1fr;
   }
 }
