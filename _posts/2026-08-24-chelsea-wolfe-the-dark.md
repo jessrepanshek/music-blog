@@ -12,7 +12,7 @@ album: "The Dark"
 released: 2026
 
 rating: 4.5
-rank: 1
+
 
 description: Moody gothic folk rock for a rainy Sunday morning.
 toc: false

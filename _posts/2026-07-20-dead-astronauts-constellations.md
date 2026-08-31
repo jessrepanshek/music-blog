@@ -12,7 +12,7 @@ album: "Constellations"
 released: 2014
 
 rating: 5
-rank: 3
+rank: 7
 
 description: Spooky synths and hypnotizing vocals.
 toc: false
