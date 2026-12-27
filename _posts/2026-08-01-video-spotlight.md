@@ -2,6 +2,7 @@
 title: "Youth Code - No Consequence"
 artist: Youth Code
 album: 
+song: "No Consequence"
 released: 2025
 rating: 4.5
 

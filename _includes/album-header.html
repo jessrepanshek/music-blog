@@ -1,55 +1,100 @@
-{% assign cover = page.image %}
+{%- comment -%}
+  Record-sleeve header for album reviews and song spotlights.
+  Used by _layouts/post.html for any post with an `artist:` field.
+  Reads: image, youtube, artist, album, song, released, rating, tags,
+  description, categories (badge comes from _data/badges.yml).
+{%- endcomment -%}
 
-{% if cover or page.youtube %}
-<div class="album-header">
+{%- comment -%}
+  Local cover paths stay as written (/assets/...): Chirpy adds the site's
+  base path to every image on the page, so adding it here would double it.
+{%- endcomment -%}
+{% assign cover = page.image.path | default: page.image %}
+{% if cover %}
+{% elsif page.youtube %}
+  {% assign cover = 'https://i.ytimg.com/vi/' | append: page.youtube | append: '/hqdefault.jpg' %}
+{% endif %}
 
+{% assign badge = nil %}
+{% assign badge_category = nil %}
+{% for category in page.categories %}
+  {% if site.data.badges[category] %}
+    {% assign badge = site.data.badges[category] %}
+    {% assign badge_category = category %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% if page.song and page.song != '' %}
+  {% assign main_title = page.song %}
+{% elsif page.album and page.album != '' %}
+  {% assign main_title = page.album %}
+{% else %}
+  {% assign main_title = page.title %}
+{% endif %}
+
+<div class="review-header{% unless cover %} no-cover{% endunless %}">
   {% if cover %}
-    <img
-      class="album-cover"
-      src="{{ cover | relative_url }}"
-      alt="{{ page.album | default: page.title }}">
-
-  {% elsif page.youtube %}
-    <img
-      class="album-cover"
-      src="https://i.ytimg.com/vi/{{ page.youtube }}/hqdefault.jpg"
-      alt="{{ page.title }}">
+    <div class="review-cover">
+      <img src="{{ cover }}" alt="{{ page.album | default: page.title | escape }} cover">
+    </div>
   {% endif %}
 
-  <div class="album-info">
-
-    {% if page.artist %}
-      <h2>{{ page.artist }}</h2>
+  <div class="review-info">
+    {% if badge %}
+      <span class="content-badge">
+        <i class="{{ badge.icon }}"></i>
+        {{ badge_category | upcase }}
+      </span>
     {% endif %}
 
-    {% if page.album %}
-      <p>{{ page.album }}</p>
-    {% endif %}
+    <h1 class="review-title" data-toc-skip>{{ main_title }}</h1>
 
-    {% if page.rating %}
-      {% assign full_stars = page.rating | floor %}
-      {% assign decimal = page.rating | modulo: 1 %}
-      {% assign empty_stars = 5 | minus: full_stars %}
+    <p class="review-artist">
+      {{ page.artist }}
+      {% if page.song and page.song != '' and page.album and page.album != '' %}
+        <span class="review-from">· from <em>{{ page.album }}</em></span>
+      {% endif %}
+    </p>
 
-      <div class="rating">
+    <div class="review-meta">
+      {% if page.rating %}
+        {% assign full_stars = page.rating | floor %}
+        {% assign decimal = page.rating | modulo: 1 %}
+        {% assign empty_stars = 5 | minus: full_stars %}
+        <span class="rating" aria-label="Rated {{ page.rating }} out of 5">
+          {% for i in (1..full_stars) %}<i class="fa-solid fa-star"></i>{% endfor %}
+          {% if decimal >= 0.5 %}
+            <i class="fa-solid fa-star-half-stroke"></i>
+            {% assign empty_stars = empty_stars | minus: 1 %}
+          {% endif %}
+          {% if empty_stars > 0 %}{% for i in (1..empty_stars) %}<i class="fa-regular fa-star"></i>{% endfor %}{% endif %}
+        </span>
+        <span>{{ page.rating }} / 5</span>
+      {% endif %}
+      {% if page.rating and page.released %}<span aria-hidden="true">·</span>{% endif %}
+      {% if page.released %}
+        <span>Released {{ page.released }}</span>
+      {% endif %}
+    </div>
 
-        {% for i in (1..full_stars) %}
-          <i class="fa-solid fa-star"></i>
+    {% if page.tags.size > 0 %}
+      <div class="review-tags">
+        {% for tag in page.tags %}
+          <a href="{{ site.baseurl }}/tags/{{ tag | slugify | url_encode }}/" class="post-tag no-text-decoration">
+            {{- tag -}}
+          </a>
         {% endfor %}
-
-        {% if decimal >= 0.5 %}
-          <i class="fa-solid fa-star-half-stroke"></i>
-          {% assign empty_stars = empty_stars | minus: 1 %}
-        {% endif %}
-
-        {% for i in (1..empty_stars) %}
-          <i class="fa-regular fa-star"></i>
-        {% endfor %}
-
       </div>
     {% endif %}
 
-  </div>
+    {% if page.description and page.description != '' %}
+      <p class="review-desc">{{ page.description }}</p>
+    {% endif %}
 
+    <p class="review-posted">
+      {{ site.data.locales[lang].post.posted }}
+      {% include datetime.html date=page.date tooltip=true lang=lang %}
+    </p>
+  </div>
 </div>
-{% endif %}

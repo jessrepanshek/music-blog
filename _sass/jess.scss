@@ -5,8 +5,9 @@
 
 /* ---------- Palette and tokens ---------- */
 :root {
-  --font-heading: "VT323", monospace;
-  --font-body: "IBM Plex Mono", monospace;
+  --font-heading: "Pixelify Sans", monospace;
+  --font-body: "Space Grotesk", sans-serif;
+  --font-tagline: "VT323", monospace;
 
   --color-bg: #0b0b0b;
   --color-surface: rgb(18 18 24 / 85%);
@@ -61,6 +62,7 @@
 
   --sidebar-bg: var(--color-bg);
   --sidebar-border-color: var(--color-border);
+  --sidebar-muted-color: var(--color-accent);
   --sidebar-active-color: var(--color-link-hover);
   --sidebar-hover-bg: var(--color-accent-faint);
   --site-title-color: var(--color-accent);
@@ -97,8 +99,18 @@ h1, h2, h3, h4,
   font-family: var(--font-heading);
 }
 
-h3, h4 {
+/* Spots where Chirpy hard-codes Lato or Oswald */
+header .post-desc,
+#archives .date.day,
+.pagination,
+kbd,
+#tags .tag span {
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4 {
   font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 a {
@@ -108,6 +120,20 @@ a {
 a:hover {
   color: var(--color-link-hover);
   text-shadow: var(--shadow-glow);
+}
+
+/* Chirpy hard-codes an orange hover (#d2603a !important) on these links;
+   same selectors, loaded later, so ice blue wins. */
+#page-category a:hover,
+#page-tag a:hover,
+#access-lastmod a:hover,
+.post-edit > a:hover,
+#search-results a:hover,
+footer a:hover,
+.post-meta a:not([class]):hover,
+.content a:not(.img-link):hover {
+  color: var(--color-link-hover) !important;
+  border-bottom-color: var(--color-link-hover);
 }
 
 #main-wrapper {
@@ -143,8 +169,6 @@ a:hover {
 }
 
 #sidebar .nav {
-  --bs-nav-link-color: var(--color-accent);
-  --bs-nav-link-hover-color: var(--color-link-hover);
   justify-content: center;
 }
 
@@ -152,17 +176,22 @@ a:hover {
   justify-content: flex-start;
 }
 
-.profile-wrapper {
+#sidebar .profile-wrapper {
   width: 100%;
   margin-bottom: 1rem;
+  padding-left: 1.25rem;  /* Chirpy's is uneven (2.5rem / 1.25rem) */
+  padding-right: 1.25rem;
   text-align: center;
 }
 
+#sidebar #avatar {
+  margin: 1rem auto 0;
+  box-shadow: var(--shadow-glow); /* replaces Chirpy's thin ring */
+}
+
 #avatar img {
-  margin-top: 1rem;
   border: 5px double var(--color-accent);
   border-radius: 50%;
-  box-shadow: var(--shadow-glow);
 }
 
 .site-title,
@@ -171,12 +200,14 @@ a:hover {
   white-space: pre-line;
 }
 
-.site-title {
-  font-size: 2rem;
+#sidebar .site-title {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  line-height: 1.15;
 }
 
 .site-subtitle {
-  font-family: var(--font-heading);
+  font-family: var(--font-tagline);
   font-size: 1.4rem;
   line-height: 0.8;
   margin-top: 0.5rem;
@@ -255,8 +286,8 @@ a:hover {
   gap: 0.4rem;
   padding: 0.2rem 0.6rem;
   font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 300;
+  font-size: 0.8rem;
+  font-weight: 400;
   letter-spacing: 1px;
   color: var(--color-accent);
   background: var(--color-primary-tint);
@@ -277,6 +308,16 @@ a:hover {
   text-shadow: none;
 }
 
+/* Right-hand panel headings (Recently Updated, Trending Tags),
+   matched to the homepage card titles */
+#panel-wrapper .panel-heading {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-accent);
+}
+
 /* ---------- Post page ---------- */
 article > header {
   margin-bottom: 1.5rem;
@@ -284,22 +325,35 @@ article > header {
 
 .rating {
   color: var(--color-accent);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   letter-spacing: 2px;
   text-shadow: var(--shadow-glow);
 }
 
-.album-header {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  margin: 2rem 0;
+/* Record-sleeve header for reviews (_includes/album-header.html) */
+.review-header {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+  margin-top: 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.album-cover {
-  flex: 0 0 auto;
-  width: 250px;
-  height: 250px;
+.review-header.no-cover {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.review-cover a {
+  display: block;  /* Chirpy wraps the cover in a full-size image link */
+  border-radius: var(--radius);
+}
+
+.review-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -307,13 +361,66 @@ article > header {
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.album-cover:hover {
-  transform: scale(1.03);
+.review-cover img:hover {
+  transform: scale(1.02);
   box-shadow: var(--shadow-glow-strong);
 }
 
-.album-info {
-  flex: 1;
+.review-info > * {
+  margin: 0;
+}
+
+header .review-title {
+  font-size: 2.2rem;
+  line-height: 1.1;
+  margin: 0.7rem 0 0.2rem;
+}
+
+.review-info .review-artist {
+  font-size: 1.15rem;
+  color: var(--color-text);
+  margin-bottom: 0.9rem;
+}
+
+.review-from {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+.review-info .review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.review-info .review-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.review-tags .post-tag {
+  margin: 0;
+}
+
+.review-info .review-desc {
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin-bottom: 0.6rem;
+}
+
+.review-posted {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.post-tail-wrapper {
+  margin-top: 2.5rem !important;
 }
 
 /* YouTube embed from the `youtube:` front matter field */
@@ -328,7 +435,7 @@ article > header {
 .post-tag,
 #tags .tag {
   font-family: var(--font-heading);
-  font-size: 1.3rem;
+  font-size: 0.95rem;
   color: var(--color-accent);
   border-color: var(--color-accent);
   transition: var(--transition-fast);
@@ -375,14 +482,13 @@ article > header {
 
 /* ---------- Phones ---------- */
 @media (max-width: 768px) {
-  .album-header {
-    flex-direction: column;
-    text-align: center;
+  .review-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
   }
 
-  .album-cover {
-    width: 220px;
-    height: 220px;
+  header .review-title {
+    font-size: 1.8rem;
   }
 
   .top10 {
