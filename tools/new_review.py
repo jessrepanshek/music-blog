@@ -259,7 +259,7 @@ def write_post(artist, title, album="", song=False, released="", tags=(),
     if rank:
         fm.append(f"rank: {rank}")
     desc = description.strip().replace("\n", " ")
-    fm += ["", f"description: {yaml_str(desc) if desc else ''}", "toc: false", "---", "", ""]
+    fm += ["", f"description: {yaml_str(desc) if desc else ''}", "---", "", ""]
 
     text = "\n".join(fm) + (body if body is not None else default_body(song))
     if youtube and embed_video:

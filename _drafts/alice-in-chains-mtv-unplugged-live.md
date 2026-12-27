@@ -14,7 +14,6 @@ released: 1996
 rating: 4
 
 description: "Great bluesy grunge rock for a rainy day"
-toc: false
 ---
 
 ## First impressions

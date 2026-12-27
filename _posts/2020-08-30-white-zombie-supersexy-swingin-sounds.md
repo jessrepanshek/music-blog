@@ -14,7 +14,6 @@ released: 1996
 rating: 5
 
 description: 
-toc: false
 ---
 
 ## First impressions

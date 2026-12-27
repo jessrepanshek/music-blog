@@ -14,7 +14,6 @@ released: 1997
 rating: 4
 
 description: A step back into the 90s industrial / dance scene.
-toc: false
 ---
 
 ## First impressions

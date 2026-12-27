@@ -15,7 +15,6 @@ rating: 5
 rank: 7
 
 description: Spooky synths and hypnotizing vocals.
-toc: false
 ---
 
 ## First impressions

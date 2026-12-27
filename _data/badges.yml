@@ -1,0 +1,15 @@
+# Badges shown on homepage cards, keyed by post category.
+# To add a new post type, add a category name here with a label and a
+# free Font Awesome icon (https://fontawesome.com/search?ic=free).
+
+Album Review:
+  label: ALBUM
+  icon: fas fa-compact-disc
+
+Song Spotlight:
+  label: SONG
+  icon: fas fa-music
+
+Playlist:
+  label: PLAYLIST
+  icon: fas fa-list-ul

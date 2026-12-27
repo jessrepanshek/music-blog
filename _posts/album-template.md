@@ -14,7 +14,6 @@ released: 1997
 rating: 4
 
 description: A brief description for the homepage card
-toc: false
 ---
 
 ## First impressions

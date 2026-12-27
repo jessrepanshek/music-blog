@@ -16,7 +16,6 @@ rating: 4.5
 
 
 description: Moody gothic folk rock for a rainy Sunday morning.
-toc: false
 ---
 
 ## First impressions

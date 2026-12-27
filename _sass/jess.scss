@@ -1,131 +1,108 @@
-/* Retro terminal theme */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=VT323&display=swap');
+/* ==========================================================================
+   Retro terminal theme for Chirpy
+   Fonts are loaded in _includes/metadata-hook.html.
+   ========================================================================== */
 
+/* ---------- Palette and tokens ---------- */
 :root {
-  /* Typography */
   --font-heading: "VT323", monospace;
   --font-body: "IBM Plex Mono", monospace;
 
-  /* Base colors */
-
   --color-bg: #0b0b0b;
-  --color-surface: rgba(18, 18, 24, 0.85);
-  --color-surface-alt: rgba(25, 25, 35, 0.75);
+  --color-surface: rgb(18 18 24 / 85%);
+  --color-surface-alt: rgb(25 25 35 / 75%);
 
-  /** Accent palette **/
+  --color-primary: rgb(31 3 87);              /* deep purple */
+  --color-primary-glow: rgb(31 3 87 / 55%);
+  --color-primary-tint: rgb(31 3 87 / 45%);
 
-  /* Deep Purple */
-  --color-primary: rgb(31, 3, 87);
-
-  /* Electric Purple */
-  --color-primary-light: rgb(70, 35, 170);
-
-  /* Bright Cyan */
-  --color-accent: rgb(56, 217, 255);
-
-  /* Soft Cyan */
-  --color-accent-soft: rgba(56, 217, 255, 0.20);
-
-  /* Neon Cyan Glow */
-  --color-accent-glow: rgba(56, 217, 255, 0.45);
-
-  /** Typography colors **/
+  --color-accent: rgb(56 217 255);            /* bright cyan */
+  --color-accent-faint: rgb(56 217 255 / 12%);
+  --color-accent-soft: rgb(56 217 255 / 20%);
+  --color-accent-glow: rgb(56 217 255 / 45%);
 
   --color-text: #dddddd;
   --color-text-muted: #9fa7c3;
+  --color-link-hover: #9cefff;                /* ice blue */
 
-  --color-link: var(--color-accent);
-
-  /* Ice Blue */
-  --color-link-hover: #9cefff;
-
-  /** Borders **/
-
-  /* Cyan Border */
-  --color-border: rgba(56, 217, 255, 0.18);
-
-  /* Cyan Hover Border */
-  --color-border-hover: rgba(56, 217, 255, 0.55);
-
-  /* Effects */
-  --color-primary-glow: rgba(31,3,87,.55);
-  --color-accent-background: rgba(56,217,255,.12);
+  --color-border: rgb(56 217 255 / 18%);
+  --color-border-hover: rgb(56 217 255 / 55%);
 
   --shadow-glow: 0 0 18px var(--color-accent-soft);
   --shadow-glow-strong: 0 0 30px var(--color-accent-glow);
 
-   /* Spacing */
-  --space-sm: .5rem;
-  --space-md: 1rem;
-  --space-lg: 2rem;
-  --space-xl: 3rem;
-  --spacing-card: 1.5rem;
+  --transition-fast: 0.2s ease;
+  --transition-card: 0.35s ease;
 
-  /* Animation */
-  --transition-fast: .2s ease;
-  --transition-normal: .25s ease;
-  --transition-slow: 1s ease;
+  --radius-sm: 7px;
+  --radius: 12px;
+  --radius-pill: 999px;
+}
 
-  /* Borders */
-  --border-width: 1px;
-  --border-radius-sm: 7px;
-  --border-radius: 12px;
-  --border-radius-pill: 999px;
+/* ---------- Map the palette onto Chirpy's own dark-mode variables ----------
+   Chirpy styles everything (sidebar, cards, tags, TOC, code, popups) from
+   these, so setting them here themes the whole site consistently. */
+:root[data-bs-theme='dark'] {
+  --main-bg: var(--color-bg);
+  --main-border-color: var(--color-border);
 
-  /* Shadows */
-  --shadow-card: 0 0 15px rgba(31,3,87,.45);
-  --shadow-card-hover: 0 0 30px rgba(56,217,255,.35);
+  --text-color: var(--color-text);
+  --text-muted-color: var(--color-text-muted);
+  --heading-color: var(--color-accent);
+  --link-color: var(--color-accent);
+  --link-underline-color: var(--color-border-hover);
+  --blockquote-border-color: var(--color-accent);
+  --blockquote-text-color: var(--color-text-muted);
+  --btn-border-color: var(--color-border);
+
+  --card-bg: var(--color-surface);
+  --card-shadow: 0 0 25px var(--color-primary);
+  --post-list-text-color: var(--color-text);
+
+  --sidebar-bg: var(--color-bg);
+  --sidebar-border-color: var(--color-border);
+  --sidebar-active-color: var(--color-link-hover);
+  --sidebar-hover-bg: var(--color-accent-faint);
+  --site-title-color: var(--color-accent);
+  --site-subtitle-color: var(--color-text-muted);
+  --avatar-border-color: var(--color-accent);
+
+  --topbar-bg: rgb(11 11 11 / 85%);
+  --topbar-text-color: var(--color-accent);
+
+  --tag-border: var(--color-accent);
+  --tag-shadow: var(--color-accent-soft);
+  --tag-hover: var(--color-accent-faint);
+  --toc-highlight: var(--color-accent);
+}
+
+/* ---------- Base ---------- */
+body {
+  font-family: var(--font-body);
 }
 
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  pointer-events: none;
-
-  background:
-    radial-gradient(
-      circle at top left,
-      var(--color-primary-glow),
-      transparent 42%
-    ),
-    radial-gradient(
-      circle at bottom right,
-      var(--color-accent-background),
-      transparent 38%
-    );
-
   z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top left, var(--color-primary-glow), transparent 42%),
+    radial-gradient(circle at bottom right, var(--color-accent-faint), transparent 38%);
 }
 
-body {
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-body);
-}
-
-.container {
-  margin-top: 3%;
-}
-
-h1,
-h2,
-h3,
-h4,
-.site-title,
-.album-title {
+h1, h2, h3, h4,
+.site-title {
   font-family: var(--font-heading);
-  color: var(--color-accent);
 }
 
-h3,
-h4 {
+h3, h4 {
   font-weight: 500;
 }
 
 a {
-  color: var(--color-link);
-  transition: var(--transition-fast);
+  transition: color var(--transition-fast), text-shadow var(--transition-fast);
 }
 
 a:hover {
@@ -134,151 +111,135 @@ a:hover {
 }
 
 #main-wrapper {
-  background-color:  rgba(0, 0, 0, 0.15);
+  background-color: rgb(0 0 0 / 15%);
 }
 
-.nav {
-  justify-content: center;
-  --bs-nav-link-color: var(--color-accent)!important;
-  --bs-nav-link-hover-color: var(--color-link-hover)!important;
-  transition: var(--transition-fast);
+.container {
+  margin-top: 1.5rem;
 }
 
+.content blockquote {
+  background: var(--color-surface-alt);
+  padding: 0.75rem 1rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* ---------- Sidebar ---------- */
 #sidebar {
-  align-items: center !important;
-  background: rgba(12, 12, 18, .05);
+  align-items: center !important; /* overrides a Bootstrap utility class */
   border-right: 1px solid var(--color-border);
 }
 
+/* See-through on desktop so the background glow shows; solid on phones,
+   where the sidebar slides over the page. */
+@media (min-width: 850px) {
+  #sidebar {
+    background: rgb(12 12 18 / 5%);
+  }
+}
+
 #sidebar nav {
-    width: 100%;
+  width: 100%;
+}
+
+#sidebar .nav {
+  --bs-nav-link-color: var(--color-accent);
+  --bs-nav-link-hover-color: var(--color-link-hover);
+  justify-content: center;
 }
 
 #sidebar .nav-link {
-    justify-content: flex-start;
+  justify-content: flex-start;
 }
 
 .profile-wrapper {
-    text-align: center;
-    width: 100%;
-    margin-bottom: 2%;
+  width: 100%;
+  margin-bottom: 1rem;
+  text-align: center;
 }
 
 #avatar img {
-  margin-top: 2%;
+  margin-top: 1rem;
   border: 5px double var(--color-accent);
-  box-shadow: var(--shadow-glow);
   border-radius: 50%;
+  box-shadow: var(--shadow-glow);
 }
 
 .site-title,
 .site-subtitle {
-    text-align: center;
-    white-space: pre-line;
+  text-align: center;
+  white-space: pre-line;
 }
 
 .site-title {
-    color: var(--color-accent) !important;
-    font-size: 2rem;
+  font-size: 2rem;
 }
 
 .site-subtitle {
-    color: var(--color-text-muted);
-    font-family: var(--font-heading);
-    font-size: 1.4rem;
-    line-height: .8;
-    margin-top: 1%;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  line-height: 0.8;
+  margin-top: 0.5rem;
 }
 
+/* ---------- Top bar ----------
+   Only needed on phones, where it holds the menu button. */
+#breadcrumb,
+#search-trigger,
+#search,
+#search-cancel,
+.sidebar-bottom,
+#back-to-top {
+  display: none !important;
+}
+
+@media (min-width: 850px) {
+  #topbar-wrapper {
+    display: none;
+  }
+}
+
+/* ---------- Home page cards ---------- */
 #post-list {
-  margin: 3% 0 3% 0;
+  margin: 1.5rem 0;
 }
 
-/** Cards **/
+#post-list .card-wrapper {
+  margin-bottom: 1.5rem;
+}
+
+#post-list .post-preview {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(8px);
+  outline: 4px double transparent;
+  outline-offset: 3px;
+  transition:
+    transform var(--transition-card),
+    box-shadow var(--transition-card),
+    outline-color var(--transition-card);
+}
+
+#post-list .post-preview:hover {
+  outline-color: var(--color-accent);
+  transform: scale(1.02);
+  box-shadow: var(--shadow-glow-strong);
+}
+
 .card-body {
-  border-color: var(--color-border);
-  border-radius: var(--border-radius-sm);
   min-height: 100%;
 }
 
 .card-type {
-  margin-bottom: .25rem;
-}
-
-/** Album / Song Spotlight Badge **/
-.content-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-
-  padding: .2rem .6rem;
-
-  font-family: var(--font-heading);
-  font-size: .95rem;
-  font-weight: 300;
-  letter-spacing: 1px;
-
-  color: var(--color-accent);
-  background: rgba(31, 3, 87, .45);
-
-  border: 1px solid var(--color-accent);
-  border-radius: 999px;
-
-  text-shadow: 0 0 6px var(--color-accent-soft);
-
-  transition: .2s ease;
-}
-
-.content-badge:hover {
-  color: var(--color-bg);
-  background: var(--color-accent);
-  box-shadow: var(--shadow-glow);
-  text-shadow: none;
-}
-
-.card-text {
-  color: var(--color-text);
-  text-decoration: none!important;
-}
-
-.post-preview,
-.card {
-  background: var(--color-surface);
-/**   border: 1px solid var(--color-border); **/
-  border-radius: var(--border-radius);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 0 25px var(--color-primary);
-  backdrop-filter: blur(8px);
-}
-
-.post-content > blockquote {
-  background: var(--color-surface-alt);
-  border-left: 3px solid var(--color-accent);
-}
-
-.post-preview {
-  transition: var(--transition-fast);
-}
-
-.post-preview:hover {
-  border-color: var(--color-border-hover);
-  transform: translateY(-3px);
-}
-
-.fas {
-  font-size: 1rem;
-}
-
-.px-1 header {
-  margin-bottom: 2%;
+  margin-bottom: 0.25rem;
 }
 
 .card-image-wrapper {
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
 }
 
 .card-image-wrapper img {
@@ -287,26 +248,39 @@ a:hover {
   object-fit: cover;
 }
 
-.card-wrapper {
-  margin-bottom: var(--spacing-card);
+/* Album / Song / Playlist badge (badges come from _data/badges.yml) */
+.content-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: var(--color-accent);
+  background: var(--color-primary-tint);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  text-shadow: 0 0 6px var(--color-accent-soft);
+  transition: var(--transition-fast);
 }
 
-.card-wrapper > a {
-  border: 1px solid var(--color-border);
+.content-badge i {
+  font-size: 1rem;
 }
 
-.card-wrapper > a:hover {
-  border: 5px double var(--color-accent);
-  text-shadow: var(--color-primary);
-  transform: scale(1.03);
-  box-shadow: var(--shadow-glow-strong);
-  transition: transform 1s, box-shadow 1.5s ease, border .75s;
+.post-preview:hover .content-badge {
+  color: var(--color-bg);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-glow);
+  text-shadow: none;
 }
 
-/** Ratings **/
-/** <div class="rating">
-★★★★★
-</div> **/
+/* ---------- Post page ---------- */
+article > header {
+  margin-bottom: 1.5rem;
+}
 
 .rating {
   color: var(--color-accent);
@@ -314,9 +288,6 @@ a:hover {
   letter-spacing: 2px;
   text-shadow: var(--shadow-glow);
 }
-
-/** Album covers **/
-/* Album review header */
 
 .album-header {
   display: flex;
@@ -326,17 +297,14 @@ a:hover {
 }
 
 .album-cover {
+  flex: 0 0 auto;
   width: 250px;
   height: 250px;
   object-fit: cover;
-
-  flex: 0 0 auto;
-
-  border-radius: var(--border-radius);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius);
   box-shadow: var(--shadow-glow);
-
-  transition: transform .25s ease, box-shadow .25s ease;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .album-cover:hover {
@@ -348,85 +316,33 @@ a:hover {
   flex: 1;
 }
 
-.preview-img img {
-  width: 100%;
-  padding: 2%;
-}
-
-/** Video Wrapper **/
-.video-wrapper {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
+/* YouTube embed from the `youtube:` front matter field */
+.content .embed-video {
   margin: 2rem 0;
-}
-
-.video-wrapper iframe {
-  width: 100%;
-  height: 100%;
-  border-radius: var(--radius);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius);
   box-shadow: var(--shadow-glow);
 }
 
-/** Tags **/
-.btn-outline-primary {
-  margin: 1%;
-  padding: 1% 3%;
+/* ---------- Tags (post footers, trending tags, Tags page) ---------- */
+.post-tag,
+#tags .tag {
   font-family: var(--font-heading);
-  font-size: 24px;
-  --bs-btn-color: var(--color-accent);
-  --bs-btn-border-color: var(--color-accent);
-
-  --bs-btn-hover-color: var(--color-bg);
-  --bs-btn-hover-bg: var(--color-accent);
-  --bs-btn-hover-border-color: var(--color-accent);
-
-  --bs-btn-focus-shadow-rgb: 56, 217, 255;
-
-  --bs-btn-active-color: var(--color-bg);
-  --bs-btn-active-bg: var(--color-accent);
-  --bs-btn-active-border-color: var(--color-accent);
-
-  --bs-btn-active-shadow: inset 0 3px 5px rgba(0,0,0,.125);
-
-  --bs-btn-disabled-color: var(--color-accent);
-  --bs-btn-disabled-bg: transparent;
-  --bs-btn-disabled-border-color: var(--color-accent);
-
-  --bs-gradient: none;
-
-  transition: .75s ease;
+  font-size: 1.3rem;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  transition: var(--transition-fast);
 }
 
-/** Hide items **/
-.post-meta > span:nth-child(2) {
-  display: none;
+.post-tag:hover,
+#tags .tag:hover {
+  color: var(--color-bg) !important;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  text-decoration: none;
 }
 
-.license-wrapper,
-.share-wrapper {
-  display: none!important;
-}
-
-#back-to-top {
-  display: none;
-}
-
-.readtime {
-  display: none;
-}
-
-/* Hide Chirpy post header image, keep home page thumbnails */
-popup img-link preview-img {
-  display: none!important;
-}
-
-#search, #search-cancel, #topbar, .sidebar-bottom {
-  display: none!important;
-}
-
-/** Top 10 **/
+/* ---------- Top 10 ---------- */
 .top10 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -437,6 +353,7 @@ popup img-link preview-img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  border-radius: var(--radius);
 }
 
 .top10-album-info {
@@ -456,6 +373,7 @@ popup img-link preview-img {
   margin: 0;
 }
 
+/* ---------- Phones ---------- */
 @media (max-width: 768px) {
   .album-header {
     flex-direction: column;
@@ -466,6 +384,7 @@ popup img-link preview-img {
     width: 220px;
     height: 220px;
   }
+
   .top10 {
     grid-template-columns: 1fr;
   }
