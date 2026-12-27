@@ -176,6 +176,14 @@ footer a:hover,
   justify-content: flex-start;
 }
 
+/* Menu labels in the heading font, like h1/h2 */
+#sidebar ul li.nav-item a.nav-link span {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
 #sidebar .profile-wrapper {
   width: 100%;
   margin-bottom: 1rem;
@@ -240,21 +248,86 @@ footer a:hover,
 }
 
 #post-list .post-preview {
+  position: relative;
+  overflow: hidden;  /* keeps the scanlines inside the rounded corners */
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   backdrop-filter: blur(8px);
-  outline: 4px double transparent;
-  outline-offset: 3px;
   transition:
     transform var(--transition-card),
     box-shadow var(--transition-card),
-    outline-color var(--transition-card);
+    border-color var(--transition-card);
 }
 
-#post-list .post-preview:hover {
-  outline-color: var(--color-accent);
-  transform: scale(1.02);
-  box-shadow: var(--shadow-glow-strong);
+/* Hover: CRT scanlines (replaces Chirpy's grey fade layer) */
+#post-list .post-preview::before {
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgb(0 0 0 / 28%) 0 1px,
+    transparent 1px 3px
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#post-list .post-preview:hover::before,
+#post-list .post-preview:focus-visible::before {
+  opacity: 1;
+}
+
+/* Hover: lift up-left with a hard pixel shadow, plus the cyan glow */
+#post-list .post-preview:hover,
+#post-list .post-preview:focus-visible {
+  border-color: var(--color-accent);
+  transform: translate(-4px, -4px);
+  box-shadow:
+    4px 4px 0 var(--color-accent),
+    0 0 26px var(--color-accent-glow);
+}
+
+/* Hover: RGB split on the cover, like an out-of-sync CRT signal */
+#post-list .preview-img {
+  transition: filter var(--transition-card);
+}
+
+#post-list .post-preview:hover .preview-img,
+#post-list .post-preview:focus-visible .preview-img {
+  filter:
+    drop-shadow(-3px 0 0 rgb(255 40 120 / 70%))
+    drop-shadow(3px 0 0 rgb(56 217 255 / 70%))
+    saturate(1.3);
+}
+
+/* Hover: title flickers twice with a matching color fringe */
+#post-list .post-preview:hover .card-title,
+#post-list .post-preview:focus-visible .card-title {
+  animation: crt-flicker 0.9s steps(2) 1;
+  text-shadow: -1px 0 #ff2878, 1px 0 var(--color-accent);
+}
+
+@keyframes crt-flicker {
+  0%, 40%, 100% { opacity: 1; }
+  20%, 60% { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #post-list .post-preview,
+  #post-list .preview-img {
+    transition: none;
+  }
+
+  #post-list .post-preview:hover,
+  #post-list .post-preview:focus-visible {
+    transform: none;
+  }
+
+  #post-list .post-preview:hover .card-title,
+  #post-list .post-preview:focus-visible .card-title {
+    animation: none;
+  }
 }
 
 .card-body {
