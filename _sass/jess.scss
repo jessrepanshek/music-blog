@@ -423,6 +423,50 @@ header .review-title {
   margin-top: 2.5rem !important;
 }
 
+/* Further Reading cards (_includes/related-posts.html) */
+#related-posts > h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+#related-posts .related-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: transform var(--transition-card), box-shadow var(--transition-card), border-color var(--transition-card);
+}
+
+#related-posts .related-card:hover {
+  border-color: var(--color-border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-strong);
+}
+
+#related-posts .related-card .card-body {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.related-cover {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.related-text {
+  min-width: 0;  /* lets long titles truncate instead of overflowing */
+}
+
+#related-posts h4 {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
 /* YouTube embed from the `youtube:` front matter field */
 .content .embed-video {
   margin: 2rem 0;
