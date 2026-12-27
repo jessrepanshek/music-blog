@@ -6,6 +6,7 @@ categories: [Album Review]
 tags: [folk rock, gothic rock, alternative]
 
 image: /assets/img/albums/Chelsea_Wolfe-The_Dark.png
+youtube: QrqTW01HTas
 
 artist: "Chelsea Wolfe"
 album: "The Dark"
@@ -37,5 +38,3 @@ Got my halo on the other side"
 - Cold
 - Halo
 - Death Is Not The End
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/QrqTW01HTas?si=hktbXrV8wRUybFNJ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

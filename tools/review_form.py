@@ -260,7 +260,7 @@ PAGE = r"""<!DOCTYPE html>
     </div>
     <div class="row">
       <div><label for="youtube">YouTube link</label><input id="youtube" placeholder="optional, URL or video ID"></div>
-      <div style="display:flex;align-items:end"><label class="check"><input type="checkbox" id="embed" checked> Embed the video in the post</label></div>
+      <div style="display:flex;align-items:end" class="muted">The video is embedded at the end of the post automatically.</div>
     </div>
   </section>
 
@@ -402,7 +402,7 @@ async function save(draft) {
     song, draft, artist: $("artist").value, album: $("album").value,
     title: song ? $("song").value : $("album").value,
     year: $("year").value, rank: $("rank").value, date: $("date").value,
-    rating, tags, art: $("art").value, youtube: $("youtube").value, embed: $("embed").checked,
+    rating, tags, art: $("art").value, youtube: $("youtube").value, embed: false,
     description: $("description").value, impressions: $("impressions").value,
     tracks: $("tracks").value, thoughts: $("thoughts").value,
   };

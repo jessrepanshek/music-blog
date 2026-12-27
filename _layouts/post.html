@@ -118,6 +118,10 @@ script_includes:
 
   <div class="content">
     {{ content }}
+
+    {% if page.youtube %}
+      {% include embed/youtube.html id=page.youtube %}
+    {% endif %}
   </div>
 
   <div class="post-tail-wrapper text-muted">

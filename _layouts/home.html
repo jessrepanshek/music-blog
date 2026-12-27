@@ -62,6 +62,9 @@ layout: default
           {% endif %}
 
           {% if cover %}
+            {% unless cover contains '://' %}
+              {% assign cover = cover | relative_url %}
+            {% endunless %}
             <div class="col-md-5 card-image-wrapper">
               <img
                 src="{{ cover }}"
